@@ -1,0 +1,1 @@
+This page has moved to [Aggregation Service release and end‐of‐support plan](https://github.com/privacysandbox/aggregation-service/wiki/Aggregation-Service-release-and-end%E2%80%90of%E2%80%90support-plan)
