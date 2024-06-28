@@ -1,9 +1,9 @@
-This explainer describes the different types of Aggregation Service releases and the process and policies for releases and deprecations for each release type. 
+This explainer describes the different types of Aggregation Service releases and the process and policies for releases and end-of-support for each release type. 
 
 
 ## Goals
 
-Our goal is to standardize our release process and schedule, and give ad techs visibility into our release policies to enable them to prepare for upcoming releases and deprecations, and ensure they run stable and secure versions of services. We are seeking feedback from ad techs on this plan.
+Our goal is to standardize our release process and schedule, and give ad techs visibility into our release policies to enable them to prepare for upcoming and end-of-support releases, and ensure they run stable and secure versions of services. We are seeking feedback from ad techs on this plan.
 
 
 ## Releases
@@ -31,7 +31,7 @@ Patches are applied to major or minor releases and include bug fixes, fixes for 
 
 #### Critical patches inside the trusted execution environment image
 
-These are patches for critical bug fixes and security vulnerabilities within the TEE that could have severe negative impact to ad techs (for example: data loss, corruption, or outage) and would cause the aggregation service to no longer function properly. All versions (including previous patches) with these critical issues will be deprecated and removed from the allowlist.
+These are patches for critical bug fixes and security vulnerabilities within the TEE that could have severe negative impact to ad techs (for example: data loss, corruption, or outage) and would cause the aggregation service to no longer function properly. All versions (including previous patches) with these critical issues will be marked out-of-support and removed from the allowlist.
 
 Patches will be applied to all active/supported major and minor releases.
 
@@ -50,7 +50,7 @@ Non-critical patches are patches for non-critical bug fixes and dependency updat
 Non-critical patches that require code changes will be applied to and tested on latest major and minor releases only (unless an exception has been made). Non-critical patches that do not require code changes will be applied and tested on all active/supported major and minor releases.
 
 
-### Release and deprecation schedules
+### Release and end-of-support schedules
 
 
 <table>
@@ -59,7 +59,7 @@ Non-critical patches that require code changes will be applied to and tested on 
    </td>
    <td><strong>Release schedule</strong>
    </td>
-   <td><strong>Deprecation schedule</strong>
+   <td><strong>End-of-support schedule</strong>
    </td>
   </tr>
   <tr>
@@ -83,9 +83,9 @@ Non-critical patches that require code changes will be applied to and tested on 
    </td>
    <td>Ad hoc
    </td>
-   <td>Until deprecation of the minor version that the patch is applied to, or one week after a critical patch release, whichever comes first.
+   <td>Until end-of-support of the minor version that the patch is applied to, or one week after a critical patch release, whichever comes first.
 <p>
-<strong><em>Note: Deprecation of patches inside the TEE is done by removing previous TEE image hashes from the allowlist.</em></strong>
+<strong><em>Note: End-of-support of patches inside the TEE is done by removing previous TEE image hashes from the allowlist.</em></strong>
    </td>
   </tr>
   <tr>
@@ -95,13 +95,13 @@ Non-critical patches that require code changes will be applied to and tested on 
    </td>
    <td><strong><span style="text-decoration:underline;">Pre-built compute images:</span></strong>
 <p>
-Until deprecation of the minor version that the patch is applied to, or one week after a critical patch release, whichever comes first.
+Until end-of-support of the minor version that the patch is applied to, or one week after a critical patch release, whichever comes first.
 <p>
 <strong><span style="text-decoration:underline;">Ad tech-built compute images:</span></strong>
 <p>
 N/A: managed by ad techs
 <p>
-<strong><em>Note: Similar to API deprecations, we cannot remove old compute images from the ad tech environments but we can make sure the deprecated compute images are no longer available for new deployments.</em></strong>
+<strong><em>Note: Similar to API deprecations, we cannot remove old compute images from the ad tech environments but we can make sure the out-of-support compute images are no longer available for new deployments.</em></strong>
    </td>
   </tr>
   <tr>
@@ -109,14 +109,14 @@ N/A: managed by ad techs
    </td>
    <td>Bi-weekly
    </td>
-   <td>Until deprecation of the minor version that the patch is applied to, or one week after a critical patch release, whichever comes first.
+   <td>Until end-of-support of the minor version that the patch is applied to, or one week after a critical patch release, whichever comes first.
    </td>
   </tr>
 </table>
 
 
 
-#### Example timeline for deprecation following a critical patch release
+#### Example timeline for end-of-support following a critical patch release
 
 For critical/vulnerability patches, we will deprecate all previous patches one week after the new release. Example timeline:
 
@@ -125,9 +125,9 @@ For critical/vulnerability patches, we will deprecate all previous patches one w
 * July 15th, 2023: Release non-critical patch → 1.0.1
 * August 1st, 2023: Release non-critical patch → 1.0.2
 * August 8th, 2023: Release required patch (for example, for a security vulnerability) → 1.0.3
-* August 15th, 2023: Deprecate patch 1.0.1, 1.0.2
+* August 15th, 2023: End-of-support for patch release 1.0.1, 1.0.2
 
 
 ## Communication
 
-We will publish the releases and deprecations on GitHub. We will also send information about forthcoming new releases and deprecations to ad techs who opt in to receive email announcements during the [onboarding process](https://docs.google.com/forms/d/e/1FAIpQLSdkTR53VDIlFvaUo3Flx-RF4xCEZbArq-wjvO0W0O1G-YdHCQ/viewform).
+We will publish the releases and end-of-support notices on GitHub. We will also send information about forthcoming new releases and end-of-support schedules to ad techs who opt in to receive email announcements during the [onboarding process](https://docs.google.com/forms/d/e/1FAIpQLSdkTR53VDIlFvaUo3Flx-RF4xCEZbArq-wjvO0W0O1G-YdHCQ/viewform).
