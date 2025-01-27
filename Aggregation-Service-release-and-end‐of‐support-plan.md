@@ -107,7 +107,7 @@ N/A: managed by ad techs
   <tr>
    <td>Non-critical patches
    </td>
-   <td>Bi-weekly
+   <td>Bi-weekly: skipped if there are no major changes or bug fixes.
    </td>
    <td>Until end-of-support of the minor version that the patch is applied to, or one week after a critical patch release, whichever comes first.
    </td>
